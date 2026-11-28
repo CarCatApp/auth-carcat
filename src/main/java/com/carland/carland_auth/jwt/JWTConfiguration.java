@@ -43,6 +43,7 @@ public class JWTConfiguration {
                                 "/api/v1/users/update/pin",
                                 "/api/v1/users/updatePassword",
                                 "/api/v1/newUsers/auth",
+                                "/api/v1/newUsers/promo-check",
                                 "/api/v1/newUsers/login",
                                 "/api/v1/newUsers/otp/createAndSend",
                                 "/api/v1/newUsers/otp/verify",

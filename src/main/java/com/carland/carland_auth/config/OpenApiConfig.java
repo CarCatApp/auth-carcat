@@ -79,6 +79,7 @@ public class OpenApiConfig {
                         .description("""
                                 PO parallel flow under `/api/v1/newUsers`:
                                 1. POST /auth → authToken + next (SEND_OTP | PIN_CHECK); purpose in JWT
+                                POST /promo-check { phoneNumber, promoCode } → result + message (no token)
                                 2. POST /otp/createAndSend { authToken } → next VERIFY_OTP
                                 3. POST /otp/verify { authToken, otp } → pinSetupToken + next SET_PIN
                                 4. PUT /setPinCode { pinSetupToken, pinCode } → status PIN_SET

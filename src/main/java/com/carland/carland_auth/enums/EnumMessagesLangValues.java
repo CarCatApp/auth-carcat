@@ -263,6 +263,41 @@ public enum EnumMessagesLangValues {
             "Bu hesabda artıq PIN var. PIN ilə daxil olun və ya PIN-i unutmusunuzsa «PIN unutdum» (RESET) seçin.",
             "This account already has a PIN. Sign in with your PIN, or use Forgot PIN (RESET) to change it.",
             "У этого аккаунта уже есть PIN. Войдите с PIN или выберите «Забыли PIN» (RESET), чтобы сменить его."
+    ),
+    PROMO_ONLY_NEW(
+            "Promo yalnız yeni qeydiyyat üçündür",
+            "This promo is only for new registrations",
+            "Промо только для новой регистрации"
+    ),
+    PROMO_ALREADY_THIS(
+            "Siz artıq bu promonu istifadə edirsiniz",
+            "You are already using this promo",
+            "Вы уже используете этот промокод"
+    ),
+    PROMO_ALREADY_OTHER(
+            "Siz artıq promo koddan istifadə edirsiniz",
+            "You are already using a promo code",
+            "Вы уже используете промокод"
+    ),
+    PROMO_DEACTIVATED(
+            "Promo deaktiv edilib",
+            "This promo is deactivated",
+            "Промо деактивировано"
+    ),
+    PROMO_EXPIRED(
+            "Promo müddəti bitib",
+            "This promo has expired",
+            "Срок промо истёк"
+    ),
+    PROMO_NOT_STARTED(
+            "Promo hələ başlamayıb",
+            "This promo has not started yet",
+            "Промо ещё не началось"
+    ),
+    PROMO_NOT_FOUND(
+            "Promo kod düzgün deyil",
+            "The promo code is not valid",
+            "Промокод недействителен"
     );
 
 

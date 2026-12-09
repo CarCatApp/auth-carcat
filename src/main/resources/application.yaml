@@ -9,7 +9,7 @@ springdoc:
 
 carland:
   cors:
-    allowed-origins: ${CORS_ALLOWED_ORIGINS:https://lamiya2706.github.io,https://carcat.app}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:https://lamiya2706.github.io,https://carcat.app,https://digital-innovation.agency}
   internal-token: ${CARLAND_INTERNAL_TOKEN:}
   swagger:
     public-server-url: ${SWAGGER_PUBLIC_SERVER_URL:https://digital-innovation.agency/auth/server}

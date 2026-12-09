@@ -1,5 +1,6 @@
 package com.carland.carland_auth.jwt;
 
+import com.carland.carland_auth.exceptions.BusinessError;
 import com.carland.carland_auth.entity.User;
 import com.carland.carland_auth.exceptions.AuthApiException;
 import io.jsonwebtoken.Claims;
@@ -143,6 +144,49 @@ public class JWTService {
                 .expiration(Date.from(Instant.now().plusSeconds(expirationTime)))
                 .signWith(getSignKey(authenticationTokenSecretKey))
                 .compact();
+    }
+
+    public String generateBusinessFlowToken(Long businessUserId, String phoneNumber, String purpose, Long expirationTime) {
+        return Jwts.builder()
+                .claim("userId", businessUserId)
+                .claim("phoneNumber", phoneNumber)
+                .claim("purpose", purpose)
+                .claim("type", "BUSINESS_AUTH")
+                .subject("business-registration")
+                .issuedAt(new Date())
+                .expiration(Date.from(Instant.now().plusSeconds(expirationTime)))
+                .signWith(getSignKey(authenticationTokenSecretKey))
+                .compact();
+    }
+
+    public void assertBusinessFlowToken(String token, String purpose) {
+        if (token == null || token.isBlank()) {
+            throw BusinessError.INVALID_TOKEN.raise();
+        }
+        String raw = stripBearer(token);
+        try {
+            Claims claims = Jwts.parser()
+                    .verifyWith(getSignKey(authenticationTokenSecretKey))
+                    .build()
+                    .parseSignedClaims(raw)
+                    .getPayload();
+            if (!"BUSINESS_AUTH".equals(claims.get("type", String.class))) {
+                throw BusinessError.INVALID_TOKEN.raise();
+            }
+            String tokenPurpose = claims.get("purpose", String.class);
+            if (purpose != null && !purpose.equalsIgnoreCase(tokenPurpose)) {
+                throw BusinessError.INVALID_TOKEN.raise();
+            }
+            if (claims.getExpiration() != null && claims.getExpiration().before(new Date())) {
+                throw BusinessError.AUTH_TOKEN_EXPIRED.raise();
+            }
+        } catch (AuthApiException ex) {
+            throw ex;
+        } catch (ExpiredJwtException ex) {
+            throw BusinessError.AUTH_TOKEN_EXPIRED.raise();
+        } catch (Exception ex) {
+            throw BusinessError.INVALID_TOKEN.raise();
+        }
     }
 
     public void assertStaffResetToken(String token) {

@@ -86,6 +86,16 @@ pin:
   attempt-window-minutes: 10
   lock-duration-minutes: 5
 
+etaxes:
+  api:
+    url: ${ETAXES_API_URL:https://new.e-taxes.gov.az}
+
+business:
+  otp:
+    resend-cooldown-seconds: 30
+    max-verify-attempts: 3
+    verify-lock-minutes: 10
+
 staff:
   # Panel access token only. Customer tokens stay on access.token.expiration.
   access-token-seconds: 18000

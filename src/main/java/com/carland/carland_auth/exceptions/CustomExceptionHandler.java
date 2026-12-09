@@ -8,7 +8,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageConversionException;
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -32,13 +34,34 @@ private final ObjectMapper objectMapper;
                 .map(fieldError -> fieldError.getField() + ": " + fieldError.getDefaultMessage())
                 .collect(Collectors.joining(", "));
 
+        return validationError(errorMessage);
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ResponseException> handleConstraintViolation(ConstraintViolationException ex) {
+        String errorMessage = ex.getConstraintViolations().stream()
+                .map(violation -> {
+                    String path = violation.getPropertyPath().toString();
+                    int dot = path.lastIndexOf('.');
+                    String field = dot >= 0 ? path.substring(dot + 1) : path;
+                    return field + ": " + violation.getMessage();
+                })
+                .collect(Collectors.joining(", "));
+        return validationError(errorMessage);
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<ResponseException> handleMissingRequestParam(MissingServletRequestParameterException ex) {
+        return validationError(ex.getParameterName() + " is required.");
+    }
+
+    private ResponseEntity<ResponseException> validationError(String errorMessage) {
         ResponseException responseException = ResponseException.builder()
-                .error("Validation input error")
+                .error("VALIDATION_ERROR")
                 .message(errorMessage)
                 .timeStamp(LocalDateTime.now())
                 .status(HttpStatus.BAD_REQUEST.value())
                 .build();
-
         return new ResponseEntity<>(responseException, HttpStatus.BAD_REQUEST);
     }
 

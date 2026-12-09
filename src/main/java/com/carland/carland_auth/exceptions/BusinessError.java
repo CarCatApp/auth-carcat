@@ -15,7 +15,12 @@ public enum BusinessError {
     OTP_VERIFY_LOCKED(HttpStatus.TOO_MANY_REQUESTS, "OTP_VERIFY_LOCKED", "You've reached the maximum number of verification attempts. Please try again when the restriction ends."),
     OTP_RESEND_COOLDOWN(HttpStatus.TOO_MANY_REQUESTS, "OTP_RESEND_COOLDOWN", "Please wait before requesting a new code."),
     INVALID_TOKEN(HttpStatus.UNAUTHORIZED, "INVALID_TOKEN", "Your session expired. Please start again."),
-    AUTH_TOKEN_EXPIRED(HttpStatus.UNAUTHORIZED, "AUTH_TOKEN_EXPIRED", "Your session expired. Please start again.");
+    AUTH_TOKEN_EXPIRED(HttpStatus.UNAUTHORIZED, "AUTH_TOKEN_EXPIRED", "Your session expired. Please start again."),
+    INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Incorrect phone number or password."),
+    ACCOUNT_NOT_FOUND(HttpStatus.NOT_FOUND, "ACCOUNT_NOT_FOUND", "No business account was found for this phone number."),
+    ACCOUNT_NOT_ACTIVE(HttpStatus.FORBIDDEN, "ACCOUNT_NOT_ACTIVE", "Finish registration before logging in."),
+    LOGIN_LOCKED(HttpStatus.TOO_MANY_REQUESTS, "LOGIN_LOCKED", "Account is temporarily locked. Please try again later."),
+    REFRESH_TOKEN_NOT_FOUND(HttpStatus.UNAUTHORIZED, "REFRESH_TOKEN_NOT_FOUND", "Token not found.");
 
     private final HttpStatus httpStatus;
     private final String code;

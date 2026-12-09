@@ -1,13 +1,15 @@
 package com.carland.carland_auth.controller;
 
-import com.carland.carland_auth.dto.request.BusinessOtpVerifyRequest;
-import com.carland.carland_auth.dto.request.BusinessPasswordRequest;
-import com.carland.carland_auth.dto.request.BusinessPhoneRequest;
-import com.carland.carland_auth.dto.request.BusinessRegisterRequest;
-import com.carland.carland_auth.dto.response.BusinessOtpResponse;
-import com.carland.carland_auth.dto.response.BusinessOtpVerifyResponse;
-import com.carland.carland_auth.dto.response.TaxpayerNameResponse;
-import com.carland.carland_auth.dto.response.UserResponse;
+import static com.carland.carland_auth.model.constant.HeaderConstants.ACCEPT_LANGUAGE;
+import static com.carland.carland_auth.model.constant.HeaderConstants.DEFAULT_LANGUAGE;
+import com.carland.carland_auth.model.dto.request.BusinessOtpVerifyRequest;
+import com.carland.carland_auth.model.dto.request.BusinessPasswordRequest;
+import com.carland.carland_auth.model.dto.request.BusinessPhoneRequest;
+import com.carland.carland_auth.model.dto.request.BusinessRegisterRequest;
+import com.carland.carland_auth.model.dto.response.BusinessOtpResponse;
+import com.carland.carland_auth.model.dto.response.BusinessOtpVerifyResponse;
+import com.carland.carland_auth.model.dto.response.TaxpayerNameResponse;
+import com.carland.carland_auth.model.dto.response.UserResponse;
 import com.carland.carland_auth.service.BusinessRegistrationService;
 import com.carland.carland_auth.service.TaxpayerLookupService;
 import jakarta.validation.Valid;
@@ -43,29 +45,25 @@ public class BusinessRegistrationController {
 
     @PostMapping("/register")
     public BusinessOtpResponse register(@Valid @RequestBody BusinessRegisterRequest request,
-                                        @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
-        return businessRegistrationService.register(request, lang(acceptLanguage));
+                                        @RequestHeader(value = ACCEPT_LANGUAGE, defaultValue = DEFAULT_LANGUAGE) String acceptLanguage) {
+        return businessRegistrationService.register(request, acceptLanguage);
     }
 
     @PostMapping("/otp/resend")
     public BusinessOtpResponse resend(@Valid @RequestBody BusinessPhoneRequest request,
-                                      @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
-        return businessRegistrationService.resend(request, lang(acceptLanguage));
+                                      @RequestHeader(value = ACCEPT_LANGUAGE, defaultValue = DEFAULT_LANGUAGE) String acceptLanguage) {
+        return businessRegistrationService.resend(request, acceptLanguage);
     }
 
     @PostMapping("/otp/verify")
     public BusinessOtpVerifyResponse verify(@Valid @RequestBody BusinessOtpVerifyRequest request,
-                                            @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
-        return businessRegistrationService.verify(request, lang(acceptLanguage));
+                                            @RequestHeader(value = ACCEPT_LANGUAGE, defaultValue = DEFAULT_LANGUAGE) String acceptLanguage) {
+        return businessRegistrationService.verify(request, acceptLanguage);
     }
 
     @PostMapping("/password")
     public UserResponse setPassword(@Valid @RequestBody BusinessPasswordRequest request,
-                                    @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
-        return businessRegistrationService.setPassword(request, lang(acceptLanguage));
-    }
-
-    private static String lang(String acceptLanguage) {
-        return acceptLanguage == null ? "az" : acceptLanguage;
+                                    @RequestHeader(value = ACCEPT_LANGUAGE, defaultValue = DEFAULT_LANGUAGE) String acceptLanguage) {
+        return businessRegistrationService.setPassword(request, acceptLanguage);
     }
 }

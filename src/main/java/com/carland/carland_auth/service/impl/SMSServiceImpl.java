@@ -2,7 +2,7 @@ package com.carland.carland_auth.service.impl;
 
 import com.carland.carland_auth.entity.Otp;
 import com.carland.carland_auth.entity.User;
-import com.carland.carland_auth.enums.OtpStatus;
+import com.carland.carland_auth.model.enums.OtpStatus;
 import com.carland.carland_auth.exceptions.*;
 import com.carland.carland_auth.feign.LsimFeign;
 import com.carland.carland_auth.repository.OtpRepository;

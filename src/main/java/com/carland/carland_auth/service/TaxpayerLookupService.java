@@ -1,6 +1,6 @@
 package com.carland.carland_auth.service;
 
-import com.carland.carland_auth.dto.response.TaxpayerNameResponse;
+import com.carland.carland_auth.model.dto.response.TaxpayerNameResponse;
 import com.carland.carland_auth.exceptions.BusinessError;
 import com.carland.carland_auth.feign.ETaxesFeign;
 import com.carland.carland_auth.feign.dto.FindTaxpayerRequest;

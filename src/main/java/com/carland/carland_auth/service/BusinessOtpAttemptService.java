@@ -1,7 +1,7 @@
 package com.carland.carland_auth.service;
 
 import com.carland.carland_auth.entity.BusinessOtpEntity;
-import com.carland.carland_auth.enums.OtpStatus;
+import com.carland.carland_auth.model.enums.OtpStatus;
 import com.carland.carland_auth.exceptions.BusinessError;
 import com.carland.carland_auth.repository.BusinessOtpRepository;
 import lombok.RequiredArgsConstructor;

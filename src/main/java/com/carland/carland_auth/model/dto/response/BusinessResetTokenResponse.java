@@ -1,6 +1,4 @@
-package com.carland.carland_auth.dto.request;
-
-import jakarta.validation.constraints.NotBlank;
+package com.carland.carland_auth.model.dto.response;
 
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -14,7 +12,8 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class BusinessPhoneRequest {
-    @NotBlank(message = "Phone number is required.")
-    String phoneNumber;
+public class BusinessResetTokenResponse {
+    String resetToken;
+    String next;
+    String message;
 }

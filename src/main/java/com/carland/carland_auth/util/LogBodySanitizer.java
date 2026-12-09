@@ -1,5 +1,6 @@
 package com.carland.carland_auth.util;
 
+import static com.carland.carland_auth.model.constant.HeaderConstants.BEARER_PREFIX;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -91,7 +92,8 @@ public class LogBodySanitizer {
         if (s == null || s.length() < 40) {
             return false;
         }
-        String t = s.startsWith("Bearer ") ? s.substring(7) : s;
+        String t = s.startsWith(BEARER_PREFIX)
+                ? s.substring(BEARER_PREFIX.length()) : s;
         int dots = 0;
         for (int i = 0; i < t.length(); i++) {
             if (t.charAt(i) == '.') {
@@ -105,7 +107,8 @@ public class LogBodySanitizer {
         if (s == null || s.isBlank()) {
             return "***";
         }
-        String t = s.startsWith("Bearer ") ? s.substring(7) : s;
+        String t = s.startsWith(BEARER_PREFIX)
+                ? s.substring(BEARER_PREFIX.length()) : s;
         if (t.length() <= 12) {
             return "***";
         }
@@ -113,7 +116,7 @@ public class LogBodySanitizer {
     }
 
     private static String redactJwtLike(String s) {
-        if (looksLikeJwt(s) || (s != null && s.startsWith("Bearer "))) {
+        if (looksLikeJwt(s) || (s != null && s.startsWith(BEARER_PREFIX))) {
             return redactValue(s);
         }
         return s;

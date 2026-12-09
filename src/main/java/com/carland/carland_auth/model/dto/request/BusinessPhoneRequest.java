@@ -1,4 +1,6 @@
-package com.carland.carland_auth.dto.response;
+package com.carland.carland_auth.model.dto.request;
+
+import jakarta.validation.constraints.NotBlank;
 
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -12,7 +14,7 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class TaxpayerNameResponse {
-    String taxNumber;
-    String name;
+public class BusinessPhoneRequest {
+    @NotBlank(message = "Phone number is required.")
+    String phoneNumber;
 }

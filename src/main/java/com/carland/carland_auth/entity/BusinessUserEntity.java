@@ -1,7 +1,7 @@
 package com.carland.carland_auth.entity;
 
-import com.carland.carland_auth.enums.BusinessUserStatus;
-import com.carland.carland_auth.enums.UserRoles;
+import com.carland.carland_auth.model.enums.BusinessUserStatus;
+import com.carland.carland_auth.model.enums.UserRoles;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

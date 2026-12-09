@@ -1,6 +1,10 @@
 package com.carland.carland_auth.jwt;
 
-import com.carland.carland_auth.enums.EnumMessagesLangValues;
+import static com.carland.carland_auth.model.constant.HeaderConstants.ACCEPT_LANGUAGE;
+import static com.carland.carland_auth.model.constant.HeaderConstants.AUTHORIZATION;
+import static com.carland.carland_auth.model.constant.HeaderConstants.BEARER_PREFIX;
+import static com.carland.carland_auth.model.constant.HeaderConstants.DEFAULT_LANGUAGE;
+import com.carland.carland_auth.model.enums.EnumMessagesLangValues;
 import io.jsonwebtoken.ExpiredJwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -44,6 +48,11 @@ public class CustomFilter extends OncePerRequestFilter {
             "/api/v1/business/otp/resend",
             "/api/v1/business/otp/verify",
             "/api/v1/business/password",
+            "/api/v1/business/login",
+            "/api/v1/business/password/forgot",
+            "/api/v1/business/password/otp/resend",
+            "/api/v1/business/password/otp/verify",
+            "/api/v1/business/password/reset",
             "/api/v1/internal/staff/provision",
             "/api/v1/internal/staff/disable",
             "/api/v1/internal/staff/manual",
@@ -65,8 +74,8 @@ public class CustomFilter extends OncePerRequestFilter {
                                     FilterChain filterChain)
             throws ServletException, IOException {
 
-        String lang = request.getHeader("Accept-Language");
-        if (lang == null) lang = "az";
+        String lang = request.getHeader(ACCEPT_LANGUAGE);
+        if (lang == null) lang = DEFAULT_LANGUAGE;
 
         String path = request.getRequestURI();
         if (PUBLIC_PATHS.contains(path)
@@ -100,7 +109,7 @@ public class CustomFilter extends OncePerRequestFilter {
 
                 return;
             }
-            if (path.equals("/api/v1/users/refresh")) {
+            if (path.equals("/api/v1/users/refresh") || path.equals("/api/v1/business/refresh")) {
 
                 if (!jwtService.isRefreshTokenValid(token)) {
                     writeErrorResponse(response, EnumMessagesLangValues.AUTHENTICATION_TOKEN_EXPIRED.getMessageByLang(lang));
@@ -140,8 +149,9 @@ public class CustomFilter extends OncePerRequestFilter {
 
 
     private String getTokenFromRequest(HttpServletRequest request) {
-        String header = request.getHeader("Authorization");
-        return (header != null && header.startsWith("Bearer ")) ? header.substring(7) : null;
+        String header = request.getHeader(AUTHORIZATION);
+        return (header != null && header.startsWith(BEARER_PREFIX))
+                ? header.substring(BEARER_PREFIX.length()) : null;
     }
 
     private void writeErrorResponse(HttpServletResponse response, String message) throws IOException {

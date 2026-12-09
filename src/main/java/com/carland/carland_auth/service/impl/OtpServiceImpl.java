@@ -1,13 +1,13 @@
 package com.carland.carland_auth.service.impl;
 
-import com.carland.carland_auth.dto.request.OtpRequest;
+import com.carland.carland_auth.model.dto.request.OtpRequest;
 import com.carland.carland_auth.service.interfaces.OtpService;
-import com.carland.carland_auth.dto.response.OtpResponse;
+import com.carland.carland_auth.model.dto.response.OtpResponse;
 import com.carland.carland_auth.entity.Otp;
 import com.carland.carland_auth.entity.User;
-import com.carland.carland_auth.enums.EnumMessagesLangValues;
-import com.carland.carland_auth.enums.OtpStatus;
-import com.carland.carland_auth.enums.UserStatus;
+import com.carland.carland_auth.model.enums.EnumMessagesLangValues;
+import com.carland.carland_auth.model.enums.OtpStatus;
+import com.carland.carland_auth.model.enums.UserStatus;
 import com.carland.carland_auth.exceptions.*;
 import com.carland.carland_auth.repository.OtpRepository;
 import com.carland.carland_auth.repository.UserRepository;

@@ -2,7 +2,7 @@ package com.carland.carland_auth.staff;
 
 import com.carland.carland_auth.entity.StaffAccount;
 import com.carland.carland_auth.entity.StaffOtp;
-import com.carland.carland_auth.enums.OtpStatus;
+import com.carland.carland_auth.model.enums.OtpStatus;
 import com.carland.carland_auth.feign.CarlandBookingFeign;
 import com.carland.carland_auth.jwt.JWTService;
 import com.carland.carland_auth.repository.StaffAccountRepository;

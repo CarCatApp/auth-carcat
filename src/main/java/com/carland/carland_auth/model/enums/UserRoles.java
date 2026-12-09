@@ -1,4 +1,4 @@
-package com.carland.carland_auth.enums;
+package com.carland.carland_auth.model.enums;
 
 import lombok.Getter;
 

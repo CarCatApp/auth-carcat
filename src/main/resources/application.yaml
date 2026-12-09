@@ -95,6 +95,10 @@ business:
     resend-cooldown-seconds: 30
     max-verify-attempts: 3
     verify-lock-minutes: 10
+  login:
+    max-attempts: 3
+    attempt-window-minutes: 10
+    lock-duration-minutes: 5
 
 staff:
   # Panel access token only. Customer tokens stay on access.token.expiration.

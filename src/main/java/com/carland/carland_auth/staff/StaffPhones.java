@@ -1,6 +1,6 @@
 package com.carland.carland_auth.staff;
 
-import com.carland.carland_auth.enums.EnumMessagesLangValues;
+import com.carland.carland_auth.model.enums.EnumMessagesLangValues;
 import com.carland.carland_auth.exceptions.AuthApiException;
 import org.springframework.http.HttpStatus;
 

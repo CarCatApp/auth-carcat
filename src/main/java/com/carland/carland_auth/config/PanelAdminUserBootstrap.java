@@ -1,8 +1,8 @@
 package com.carland.carland_auth.config;
 
 import com.carland.carland_auth.entity.User;
-import com.carland.carland_auth.enums.UserRoles;
-import com.carland.carland_auth.enums.UserStatus;
+import com.carland.carland_auth.model.enums.UserRoles;
+import com.carland.carland_auth.model.enums.UserStatus;
 import com.carland.carland_auth.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

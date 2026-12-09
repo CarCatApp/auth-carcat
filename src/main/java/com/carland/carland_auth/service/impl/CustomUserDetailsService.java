@@ -1,7 +1,7 @@
 package com.carland.carland_auth.service.impl;
 
 import com.carland.carland_auth.entity.User;
-import com.carland.carland_auth.enums.EnumMessagesLangValues;
+import com.carland.carland_auth.model.enums.EnumMessagesLangValues;
 import com.carland.carland_auth.jwt.CustomUserDetails;
 import com.carland.carland_auth.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

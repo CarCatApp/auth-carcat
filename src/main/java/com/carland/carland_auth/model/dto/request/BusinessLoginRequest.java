@@ -1,8 +1,7 @@
-package com.carland.carland_auth.dto.request;
+package com.carland.carland_auth.model.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
-
+import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,10 +14,10 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class BusinessOtpVerifyRequest {
+public class BusinessLoginRequest {
     @NotBlank(message = "Phone number is required.")
     String phoneNumber;
-    @NotBlank(message = "Verification code is required.")
-    @Pattern(regexp = "\\d{6}", message = "Verification code must be 6 digits.")
-    String otp;
+    @NotBlank(message = "Password is required.")
+    @Size(min = 8, message = "Password must be at least 8 characters.")
+    String password;
 }

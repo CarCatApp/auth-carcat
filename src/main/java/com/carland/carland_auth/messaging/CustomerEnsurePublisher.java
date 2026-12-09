@@ -1,7 +1,7 @@
 package com.carland.carland_auth.messaging;
 
 import com.carland.carland_auth.config.CustomerEnsureRabbitProperties;
-import com.carland.carland_auth.enums.UserRoles;
+import com.carland.carland_auth.model.enums.UserRoles;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

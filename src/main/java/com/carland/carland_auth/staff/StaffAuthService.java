@@ -1,10 +1,10 @@
 package com.carland.carland_auth.staff;
 
-import com.carland.carland_auth.dto.request.UserRequest;
-import com.carland.carland_auth.dto.response.UserResponse;
+import com.carland.carland_auth.model.dto.request.UserRequest;
+import com.carland.carland_auth.model.dto.response.UserResponse;
 import com.carland.carland_auth.entity.StaffAccount;
-import com.carland.carland_auth.enums.EnumMessagesLangValues;
-import com.carland.carland_auth.enums.UserRoles;
+import com.carland.carland_auth.model.enums.EnumMessagesLangValues;
+import com.carland.carland_auth.model.enums.UserRoles;
 import com.carland.carland_auth.exceptions.AuthApiException;
 import com.carland.carland_auth.exceptions.MissingFieldException;
 import com.carland.carland_auth.exceptions.PinLockedException;

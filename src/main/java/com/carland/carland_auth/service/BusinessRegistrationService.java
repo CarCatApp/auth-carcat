@@ -1,18 +1,18 @@
 package com.carland.carland_auth.service;
 
-import com.carland.carland_auth.dto.request.BusinessOtpVerifyRequest;
-import com.carland.carland_auth.dto.request.BusinessPasswordRequest;
-import com.carland.carland_auth.dto.request.BusinessPhoneRequest;
-import com.carland.carland_auth.dto.request.BusinessRegisterRequest;
-import com.carland.carland_auth.dto.response.BusinessOtpResponse;
-import com.carland.carland_auth.dto.response.BusinessOtpVerifyResponse;
-import com.carland.carland_auth.dto.response.UserResponse;
+import com.carland.carland_auth.model.dto.request.BusinessOtpVerifyRequest;
+import com.carland.carland_auth.model.dto.request.BusinessPasswordRequest;
+import com.carland.carland_auth.model.dto.request.BusinessPhoneRequest;
+import com.carland.carland_auth.model.dto.request.BusinessRegisterRequest;
+import com.carland.carland_auth.model.dto.response.BusinessOtpResponse;
+import com.carland.carland_auth.model.dto.response.BusinessOtpVerifyResponse;
+import com.carland.carland_auth.model.dto.response.UserResponse;
 import com.carland.carland_auth.entity.BusinessOtpEntity;
 import com.carland.carland_auth.entity.BusinessUserEntity;
-import com.carland.carland_auth.enums.BusinessUserStatus;
-import com.carland.carland_auth.enums.EnumMessagesLangValues;
-import com.carland.carland_auth.enums.OtpStatus;
-import com.carland.carland_auth.enums.UserRoles;
+import com.carland.carland_auth.model.enums.BusinessUserStatus;
+import com.carland.carland_auth.model.enums.EnumMessagesLangValues;
+import com.carland.carland_auth.model.enums.OtpStatus;
+import com.carland.carland_auth.model.enums.UserRoles;
 import com.carland.carland_auth.exceptions.BusinessError;
 import com.carland.carland_auth.jwt.JWTService;
 import com.carland.carland_auth.repository.BusinessOtpRepository;
@@ -47,6 +47,7 @@ public class BusinessRegistrationService {
     private final SMSService smsService;
     private final JWTService jwtService;
     private final BCryptPasswordEncoder passwordEncoder;
+    private final BusinessRefreshTokenService businessRefreshTokenService;
 
     @Value("${otp.expiration-minutes:3}")
     private long otpExpirationMinutes;
@@ -164,6 +165,7 @@ public class BusinessRegistrationService {
                 user.getName(), null, accessTokenExpiration, false);
         return UserResponse.builder()
                 .accessToken(accessToken)
+                .refreshToken(businessRefreshTokenService.issue(user))
                 .role(user.getRole())
                 .userId(user.getId())
                 .name(user.getName())

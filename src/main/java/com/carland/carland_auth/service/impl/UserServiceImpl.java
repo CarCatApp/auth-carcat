@@ -1,14 +1,15 @@
 package com.carland.carland_auth.service.impl;
 
 
-import com.carland.carland_auth.dto.request.UserRequest;
-import com.carland.carland_auth.dto.response.AuthenticationResponse;
-import com.carland.carland_auth.dto.response.UserResponse;
+import static com.carland.carland_auth.model.constant.HeaderConstants.BEARER_PREFIX;
+import com.carland.carland_auth.model.dto.request.UserRequest;
+import com.carland.carland_auth.model.dto.response.AuthenticationResponse;
+import com.carland.carland_auth.model.dto.response.UserResponse;
 import com.carland.carland_auth.entity.RefreshToken;
 import com.carland.carland_auth.entity.User;
-import com.carland.carland_auth.enums.EnumMessagesLangValues;
+import com.carland.carland_auth.model.enums.EnumMessagesLangValues;
 import com.carland.carland_auth.feign.CarlandFeign;
-import com.carland.carland_auth.enums.UserStatus;
+import com.carland.carland_auth.model.enums.UserStatus;
 import com.carland.carland_auth.exceptions.*;
 import com.carland.carland_auth.jwt.JWTService;
 import com.carland.carland_auth.messaging.CustomerEnsurePublisher;
@@ -202,8 +203,8 @@ public class UserServiceImpl implements UserService {
             throw new UserNotFoundException(EnumMessagesLangValues.USER_NOT_FOUND.getMessageByLang(acceptLanguage));
         }
 
-        String raw = refreshToken != null && refreshToken.startsWith("Bearer ")
-                ? refreshToken.substring(7)
+        String raw = refreshToken != null && refreshToken.startsWith(BEARER_PREFIX)
+                ? refreshToken.substring(BEARER_PREFIX.length())
                 : refreshToken;
         if (raw == null || raw.isBlank()) {
             authFlowLogService.recordStep(authFlowLogService.traceIdOrNull(), "REFRESH_REJECT",

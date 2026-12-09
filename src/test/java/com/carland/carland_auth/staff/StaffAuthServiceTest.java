@@ -11,7 +11,7 @@ import com.carland.carland_auth.feign.CarlandBookingFeign;
 import com.carland.carland_auth.jwt.JWTService;
 import com.carland.carland_auth.repository.StaffAccountRepository;
 import com.carland.carland_auth.staff.dto.StaffProvisionRequest;
-import com.carland.carland_auth.dto.request.UserRequest;
+import com.carland.carland_auth.model.dto.request.UserRequest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

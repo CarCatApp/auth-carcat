@@ -1,7 +1,7 @@
 package com.carland.carland_auth.staff;
 
 import com.carland.carland_auth.entity.StaffAccount;
-import com.carland.carland_auth.enums.EnumMessagesLangValues;
+import com.carland.carland_auth.model.enums.EnumMessagesLangValues;
 import com.carland.carland_auth.exceptions.AuthApiException;
 import com.carland.carland_auth.exceptions.UserNotFoundException;
 import com.carland.carland_auth.feign.CarlandBookingFeign;

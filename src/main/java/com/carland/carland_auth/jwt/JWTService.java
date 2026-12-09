@@ -1,5 +1,6 @@
 package com.carland.carland_auth.jwt;
 
+import static com.carland.carland_auth.model.constant.HeaderConstants.BEARER_PREFIX;
 import com.carland.carland_auth.exceptions.BusinessError;
 import com.carland.carland_auth.entity.User;
 import com.carland.carland_auth.exceptions.AuthApiException;
@@ -84,6 +85,45 @@ public class JWTService {
                 .signWith(getSignKey(refreshTokenSecretKey))
                 .issuer(issuerKey)
                 .compact();
+    }
+
+    public String generateBusinessRefreshToken(Long businessUserId, String phoneNumber, String role, Long expirationTime) {
+        return Jwts.builder()
+                .subject(phoneNumber)
+                .claim("userId", businessUserId)
+                .claim("role", role)
+                .claim("type", "BUSINESS_REFRESH")
+                .issuedAt(new Date())
+                .expiration(Date.from(Instant.now().plusSeconds(expirationTime)))
+                .signWith(getSignKey(refreshTokenSecretKey))
+                .issuer(issuerKey)
+                .compact();
+    }
+
+    public void assertBusinessRefreshToken(String token) {
+        if (token == null || token.isBlank()) {
+            throw BusinessError.REFRESH_TOKEN_NOT_FOUND.raise();
+        }
+        String raw = stripBearer(token);
+        try {
+            Claims claims = Jwts.parser()
+                    .verifyWith(getSignKey(refreshTokenSecretKey))
+                    .build()
+                    .parseSignedClaims(raw)
+                    .getPayload();
+            if (!"BUSINESS_REFRESH".equals(claims.get("type", String.class))) {
+                throw BusinessError.REFRESH_TOKEN_NOT_FOUND.raise();
+            }
+            if (claims.getExpiration() != null && claims.getExpiration().before(new Date())) {
+                throw BusinessError.AUTH_TOKEN_EXPIRED.raise();
+            }
+        } catch (AuthApiException ex) {
+            throw ex;
+        } catch (ExpiredJwtException ex) {
+            throw BusinessError.AUTH_TOKEN_EXPIRED.raise();
+        } catch (Exception ex) {
+            throw BusinessError.REFRESH_TOKEN_NOT_FOUND.raise();
+        }
     }
 
     public String generateAuthenticationToken(User user, Long expirationTime) {
@@ -257,7 +297,8 @@ public class JWTService {
             return null;
         }
         String t = token.trim();
-        return t.regionMatches(true, 0, "Bearer ", 0, 7) ? t.substring(7).trim() : t;
+        return t.regionMatches(true, 0, BEARER_PREFIX, 0, BEARER_PREFIX.length())
+                ? t.substring(BEARER_PREFIX.length()).trim() : t;
     }
 
 
@@ -323,11 +364,11 @@ public class JWTService {
     }
 
     public String extractUserRoleFromAuthenticationToken(String token) {
-        return extractClaim(token.substring(7).trim(), claims -> claims.get("role", String.class), authenticationTokenSecretKey);
+        return extractClaim(stripBearer(token), claims -> claims.get("role", String.class), authenticationTokenSecretKey);
     }
 
     public String extractUserRoleFromAccessToken(String token) {
-        return extractClaim(token.substring(7).trim(), claims -> claims.get("role", String.class), accessTokenSecretKey);
+        return extractClaim(stripBearer(token), claims -> claims.get("role", String.class), accessTokenSecretKey);
     }
 
     public Boolean extractMustChangePassword(String token) {

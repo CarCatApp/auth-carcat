@@ -1,12 +1,13 @@
 package com.carland.carland_auth.new_users_version.service;
 
-import com.carland.carland_auth.dto.request.UserRequest;
-import com.carland.carland_auth.dto.response.UserResponse;
+import static com.carland.carland_auth.model.constant.HeaderConstants.BEARER_PREFIX;
+import com.carland.carland_auth.model.dto.request.UserRequest;
+import com.carland.carland_auth.model.dto.response.UserResponse;
 import com.carland.carland_auth.entity.*;
-import com.carland.carland_auth.enums.EnumMessagesLangValues;
-import com.carland.carland_auth.enums.OtpStatus;
-import com.carland.carland_auth.enums.UserRoles;
-import com.carland.carland_auth.enums.UserStatus;
+import com.carland.carland_auth.model.enums.EnumMessagesLangValues;
+import com.carland.carland_auth.model.enums.OtpStatus;
+import com.carland.carland_auth.model.enums.UserRoles;
+import com.carland.carland_auth.model.enums.UserStatus;
 import com.carland.carland_auth.exceptions.AuthApiException;
 import com.carland.carland_auth.exceptions.PinLockedException;
 import com.carland.carland_auth.jwt.JWTService;
@@ -631,7 +632,8 @@ public class NewUsersService {
             return null;
         }
         String t = token.trim();
-        return t.regionMatches(true, 0, "Bearer ", 0, 7) ? t.substring(7).trim() : t;
+        return t.regionMatches(true, 0, BEARER_PREFIX, 0, BEARER_PREFIX.length())
+                ? t.substring(BEARER_PREFIX.length()).trim() : t;
     }
 
     private static String stripStage(String purposeRaw) {

@@ -1,8 +1,8 @@
 package com.carland.carland_auth.new_users_version.service;
 
 import com.carland.carland_auth.entity.User;
-import com.carland.carland_auth.enums.EnumMessagesLangValues;
-import com.carland.carland_auth.enums.UserStatus;
+import com.carland.carland_auth.model.enums.EnumMessagesLangValues;
+import com.carland.carland_auth.model.enums.UserStatus;
 import com.carland.carland_auth.exceptions.AuthApiException;
 import com.carland.carland_auth.feign.CarlandPromoFeign;
 import com.carland.carland_auth.feign.dto.PromoPreviewResponse;

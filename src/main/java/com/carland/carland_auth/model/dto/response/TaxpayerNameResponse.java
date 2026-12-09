@@ -1,4 +1,4 @@
-package com.carland.carland_auth.dto.response;
+package com.carland.carland_auth.model.dto.response;
 
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -12,8 +12,7 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class BusinessOtpVerifyResponse {
-    String passwordSetupToken;
-    String next;
-    String message;
+public class TaxpayerNameResponse {
+    String taxNumber;
+    String name;
 }

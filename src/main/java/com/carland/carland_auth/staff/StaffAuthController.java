@@ -1,7 +1,8 @@
 package com.carland.carland_auth.staff;
 
-import com.carland.carland_auth.dto.request.UserRequest;
-import com.carland.carland_auth.dto.response.UserResponse;
+import static com.carland.carland_auth.model.constant.HeaderConstants.ACCEPT_LANGUAGE;
+import com.carland.carland_auth.model.dto.request.UserRequest;
+import com.carland.carland_auth.model.dto.response.UserResponse;
 import com.carland.carland_auth.exceptions.AuthApiException;
 import com.carland.carland_auth.security.InternalTokenValidator;
 import com.carland.carland_auth.staff.dto.StaffDisableRequest;
@@ -30,7 +31,7 @@ public class StaffAuthController {
     @PostMapping("/api/v1/internal/staff/provision")
     public StaffProvisionResponse provision(@RequestBody StaffProvisionRequest request,
                                             HttpServletRequest httpRequest,
-                                            @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
+                                            @RequestHeader(value = ACCEPT_LANGUAGE, required = false) String acceptLanguage) {
         assertInternalToken(httpRequest);
         return staffAuthService.provision(request, lang(acceptLanguage));
     }
@@ -59,31 +60,31 @@ public class StaffAuthController {
 
     @PostMapping("/api/v1/staff/login")
     public UserResponse login(@RequestBody UserRequest request,
-                              @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
+                              @RequestHeader(value = ACCEPT_LANGUAGE, required = false) String acceptLanguage) {
         return staffAuthService.login(request, lang(acceptLanguage));
     }
 
     @PutMapping("/api/v1/staff/me/own-password")
     public UserResponse setOwnPassword(@RequestBody StaffPasswordChangeRequest request,
-                                       @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
+                                       @RequestHeader(value = ACCEPT_LANGUAGE, required = false) String acceptLanguage) {
         return staffAuthService.changePassword(request, lang(acceptLanguage));
     }
 
     @PostMapping("/api/v1/staff/password/forgot")
     public UserResponse forgotPassword(@RequestBody StaffPasswordForgotRequest request,
-                                       @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
+                                       @RequestHeader(value = ACCEPT_LANGUAGE, required = false) String acceptLanguage) {
         return staffPasswordResetService.forgot(request, lang(acceptLanguage));
     }
 
     @PostMapping("/api/v1/staff/password/verify-otp")
     public StaffPasswordVerifyResponse verifyOtp(@RequestBody StaffPasswordVerifyRequest request,
-                                                 @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
+                                                 @RequestHeader(value = ACCEPT_LANGUAGE, required = false) String acceptLanguage) {
         return staffPasswordResetService.verify(request, lang(acceptLanguage));
     }
 
     @PostMapping("/api/v1/staff/password/reset")
     public UserResponse resetPassword(@RequestBody StaffPasswordResetRequest request,
-                                      @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
+                                      @RequestHeader(value = ACCEPT_LANGUAGE, required = false) String acceptLanguage) {
         return staffPasswordResetService.reset(request, lang(acceptLanguage));
     }
 

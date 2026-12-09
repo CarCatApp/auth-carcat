@@ -1,4 +1,4 @@
-package com.carland.carland_auth.dto.request;
+package com.carland.carland_auth.model.dto.request;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;

@@ -1,5 +1,7 @@
 package com.carland.carland_auth.config;
 
+import static com.carland.carland_auth.model.constant.HeaderConstants.ACCEPT_LANGUAGE;
+import static com.carland.carland_auth.model.constant.HeaderConstants.AUTHORIZATION;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
@@ -118,13 +120,13 @@ public class OpenApiConfig {
             }
             operation.getParameters().removeIf(param ->
                     "header".equalsIgnoreCase(param.getIn())
-                            && "Authorization".equalsIgnoreCase(param.getName()));
+                            && AUTHORIZATION.equalsIgnoreCase(param.getName()));
 
             for (Parameter param : operation.getParameters()) {
                 if (!"header".equalsIgnoreCase(param.getIn()) || param.getName() == null) {
                     continue;
                 }
-                if ("Accept-Language".equalsIgnoreCase(param.getName())) {
+                if (ACCEPT_LANGUAGE.equalsIgnoreCase(param.getName())) {
                     param.setDescription("Client locale. Fixed to `az` in Swagger UI (read-only).");
                     param.setRequired(true);
                     param.setSchema(new StringSchema()

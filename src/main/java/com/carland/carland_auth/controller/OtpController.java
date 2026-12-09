@@ -1,7 +1,9 @@
 package com.carland.carland_auth.controller;
 
-import com.carland.carland_auth.dto.request.OtpRequest;
-import com.carland.carland_auth.dto.response.OtpResponse;
+import static com.carland.carland_auth.model.constant.HeaderConstants.ACCEPT_LANGUAGE;
+import static com.carland.carland_auth.model.constant.HeaderConstants.AUTHORIZATION;
+import com.carland.carland_auth.model.dto.request.OtpRequest;
+import com.carland.carland_auth.model.dto.response.OtpResponse;
 import com.carland.carland_auth.jwt.JWTService;
 import com.carland.carland_auth.service.interfaces.OtpService;
 import lombok.RequiredArgsConstructor;
@@ -16,8 +18,8 @@ public class OtpController {
     private final JWTService jwtService;
 
     @PostMapping("/createAndSend")
-    public OtpResponse createOtp(@RequestHeader("Authorization") String authenticationToken,
-                                 @RequestHeader(name = "Accept-Language", required = false) String acceptLanguage) {
+    public OtpResponse createOtp(@RequestHeader(AUTHORIZATION) String authenticationToken,
+                                 @RequestHeader(name = ACCEPT_LANGUAGE, required = false) String acceptLanguage) {
         Long userId = jwtService.extractUserIdFromAuthenticationToken(authenticationToken);
         return otpService.createOtp(userId, acceptLanguage);
     }
@@ -25,8 +27,8 @@ public class OtpController {
 
     @PostMapping("/verify")
     public OtpResponse verifyOtp(@RequestBody OtpRequest otpVerifyRequest,
-                                 @RequestHeader("Authorization") String authenticationToken,
-                                 @RequestHeader(name = "Accept-Language", required = false) String acceptLanguage) {
+                                 @RequestHeader(AUTHORIZATION) String authenticationToken,
+                                 @RequestHeader(name = ACCEPT_LANGUAGE, required = false) String acceptLanguage) {
 
         Long userId = jwtService.extractUserIdFromAuthenticationToken(authenticationToken);
         return otpService.verifyOtp(otpVerifyRequest, userId, acceptLanguage);

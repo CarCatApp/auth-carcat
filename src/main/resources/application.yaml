@@ -20,6 +20,9 @@ carland:
   customer-ensure:
     exchange: ${CUSTOMER_ENSURE_EXCHANGE:customer.ensure}
     routing-key: ${CUSTOMER_ENSURE_ROUTING_KEY:ensure}
+  business-customer-ensure:
+    exchange: ${BUSINESS_CUSTOMER_ENSURE_EXCHANGE:business.customer.ensure}
+    routing-key: ${BUSINESS_CUSTOMER_ENSURE_ROUTING_KEY:ensure}
   admin:
     panel-phone: ${ADMIN_PANEL_PHONE}
     panel-pin: ${ADMIN_PANEL_PIN}

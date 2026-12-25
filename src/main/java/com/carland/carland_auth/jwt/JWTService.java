@@ -159,13 +159,17 @@ public class JWTService {
     public String generateStaffAccessToken(Long staffId, String phoneNumber, String role,
                                            String name, String surname,
                                            long expirationSeconds, boolean mustChangePassword) {
-        return Jwts.builder()
+        var builder = Jwts.builder()
                 .subject(phoneNumber)
                 .claim("userId", staffId)
                 .claim("role", role)
                 .claim("name", name)
                 .claim("surname", surname)
-                .claim("mustChangePassword", mustChangePassword)
+                .claim("mustChangePassword", mustChangePassword);
+        if ("BUSINESS".equals(role)) {
+            builder.claim("X-Business-User-Id", staffId);
+        }
+        return builder
                 .issuedAt(new Date())
                 .expiration(Date.from(Instant.now().plusSeconds(expirationSeconds)))
                 .signWith(getSignKey(accessTokenSecretKey))

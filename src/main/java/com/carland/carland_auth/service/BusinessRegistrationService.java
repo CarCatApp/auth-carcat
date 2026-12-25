@@ -15,6 +15,8 @@ import com.carland.carland_auth.model.enums.OtpStatus;
 import com.carland.carland_auth.model.enums.UserRoles;
 import com.carland.carland_auth.exceptions.BusinessError;
 import com.carland.carland_auth.jwt.JWTService;
+import com.carland.carland_auth.messaging.BusinessCustomerEnsurePublisher;
+import com.carland.carland_auth.util.AfterCommit;
 import com.carland.carland_auth.repository.BusinessOtpRepository;
 import com.carland.carland_auth.repository.BusinessUserRepository;
 import com.carland.carland_auth.service.interfaces.SMSService;
@@ -48,6 +50,7 @@ public class BusinessRegistrationService {
     private final JWTService jwtService;
     private final BCryptPasswordEncoder passwordEncoder;
     private final BusinessRefreshTokenService businessRefreshTokenService;
+    private final BusinessCustomerEnsurePublisher businessCustomerEnsurePublisher;
 
     @Value("${otp.expiration-minutes:3}")
     private long otpExpirationMinutes;
@@ -159,6 +162,7 @@ public class BusinessRegistrationService {
         user.setLastFailedAt(null);
         user.setLockedUntil(null);
         businessUserRepository.save(user);
+        publishBusinessCustomer(user, acceptLanguage);
 
         String accessToken = jwtService.generateStaffAccessToken(
                 user.getId(), user.getPhoneNumber(), user.getRole(),
@@ -243,6 +247,14 @@ public class BusinessRegistrationService {
                 .next(NEXT_VERIFY_OTP)
                 .resendAfterSeconds(resendCooldownSeconds)
                 .build();
+    }
+
+    private void publishBusinessCustomer(BusinessUserEntity user, String acceptLanguage) {
+        Long id = user.getId();
+        String phone = user.getPhoneNumber();
+        String name = user.getName();
+        String taxNumber = user.getTaxNumber();
+        AfterCommit.run(() -> businessCustomerEnsurePublisher.publish(id, phone, name, taxNumber, acceptLanguage));
     }
 
     private static String trimToNull(String value) {

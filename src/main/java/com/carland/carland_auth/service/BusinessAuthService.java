@@ -16,6 +16,8 @@ import com.carland.carland_auth.model.enums.EnumMessagesLangValues;
 import com.carland.carland_auth.model.enums.OtpStatus;
 import com.carland.carland_auth.exceptions.BusinessError;
 import com.carland.carland_auth.jwt.JWTService;
+import com.carland.carland_auth.messaging.BusinessCustomerEnsurePublisher;
+import com.carland.carland_auth.util.AfterCommit;
 import com.carland.carland_auth.repository.BusinessOtpRepository;
 import com.carland.carland_auth.repository.BusinessRefreshTokenRepository;
 import com.carland.carland_auth.repository.BusinessUserRepository;
@@ -53,6 +55,7 @@ public class BusinessAuthService {
     private final SMSService smsService;
     private final JWTService jwtService;
     private final BCryptPasswordEncoder passwordEncoder;
+    private final BusinessCustomerEnsurePublisher businessCustomerEnsurePublisher;
 
     @Value("${otp.expiration-minutes:3}")
     private long otpExpirationMinutes;
@@ -109,7 +112,7 @@ public class BusinessAuthService {
         }
 
         businessLoginAttemptService.clearFailureState(user.getId());
-        return session(user, EnumMessagesLangValues.LOGIN_SUCCESS.getMessageByLang(acceptLanguage));
+        return session(user, EnumMessagesLangValues.LOGIN_SUCCESS.getMessageByLang(acceptLanguage), acceptLanguage);
     }
 
     @Transactional
@@ -175,7 +178,7 @@ public class BusinessAuthService {
         user.setLastFailedAt(null);
         user.setLockedUntil(null);
         businessUserRepository.save(user);
-        return session(user, "Password updated");
+        return session(user, "Password updated", acceptLanguage);
     }
 
     @Transactional(readOnly = true)
@@ -214,7 +217,8 @@ public class BusinessAuthService {
                 .build();
     }
 
-    private UserResponse session(BusinessUserEntity user, String message) {
+    private UserResponse session(BusinessUserEntity user, String message, String acceptLanguage) {
+        publishBusinessCustomer(user, acceptLanguage);
         String accessToken = jwtService.generateStaffAccessToken(
                 user.getId(), user.getPhoneNumber(), user.getRole(),
                 user.getName(), null, accessTokenExpiration, false);
@@ -291,6 +295,14 @@ public class BusinessAuthService {
             throw BusinessError.ACCOUNT_NOT_ACTIVE.raise();
         }
         return user;
+    }
+
+    private void publishBusinessCustomer(BusinessUserEntity user, String acceptLanguage) {
+        Long id = user.getId();
+        String phone = user.getPhoneNumber();
+        String name = user.getName();
+        String taxNumber = user.getTaxNumber();
+        AfterCommit.run(() -> businessCustomerEnsurePublisher.publish(id, phone, name, taxNumber, acceptLanguage));
     }
 
     private static String requirePhone(String raw) {

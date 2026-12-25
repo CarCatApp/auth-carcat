@@ -15,6 +15,7 @@ import com.carland.carland_auth.staff.dto.StaffPasswordVerifyRequest;
 import com.carland.carland_auth.staff.dto.StaffPasswordVerifyResponse;
 import com.carland.carland_auth.staff.dto.StaffProvisionRequest;
 import com.carland.carland_auth.staff.dto.StaffProvisionResponse;
+import com.carland.carland_auth.staff.dto.StaffRoleRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -47,6 +48,12 @@ public class StaffAuthController {
     public void setManual(@RequestBody StaffManualRequest request, HttpServletRequest httpRequest) {
         assertInternalToken(httpRequest);
         staffAuthService.setManual(request);
+    }
+
+    @PostMapping("/api/v1/internal/staff/role")
+    public void setRole(@RequestBody StaffRoleRequest request, HttpServletRequest httpRequest) {
+        assertInternalToken(httpRequest);
+        staffAuthService.setRole(request);
     }
 
     @PostMapping("/api/v1/internal/staff/notify-sms")

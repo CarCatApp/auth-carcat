@@ -144,6 +144,24 @@ public class StaffAuthService {
     }
 
     @Transactional
+    public void setRole(com.carland.carland_auth.staff.dto.StaffRoleRequest request) {
+        if (request == null || request.getUserId() == null || request.getRole() == null || request.getRole().isBlank()) {
+            throw new AuthApiException("MISSING_FIELD", "userId and role are required", HttpStatus.BAD_REQUEST);
+        }
+        String role = request.getRole().trim().toUpperCase();
+        if (!UserRoles.PARTNER_ADMIN.name().equals(role) && !UserRoles.BRANCH_ADMIN.name().equals(role)) {
+            throw new AuthApiException("INVALID_ROLE", "role must be PARTNER_ADMIN or BRANCH_ADMIN", HttpStatus.BAD_REQUEST);
+        }
+        StaffAccount account = staffAccountRepository.findById(request.getUserId()).orElse(null);
+        if (account == null) {
+            throw new AuthApiException("STAFF_NOT_FOUND", "staff not found", HttpStatus.NOT_FOUND);
+        }
+        account.setRole(role);
+        staffAccountRepository.save(account);
+        log.info("STAFF_ROLE_OK staffId={} role={}", account.getId(), role);
+    }
+
+    @Transactional
     public UserResponse login(UserRequest request, String acceptLanguage) {
         if (request == null) {
             throw new HttpMessageConversionException(EnumMessagesLangValues.MISSING_BODY.getMessageByLang(acceptLanguage));
